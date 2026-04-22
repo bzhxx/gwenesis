@@ -161,9 +161,9 @@
 	extern unsigned char M68K_RAM[];
 #endif
 
-#define FETCH8ROM(A) ((ROM_DATA[((A) ^ 1)]))
-#define FETCH16ROM(A) ((*(unsigned short *)&ROM_DATA[(A)]))
-#define FETCH32ROM(A) ( (*(unsigned int *)&ROM_DATA[(A)] << 16) | (*(unsigned int *)&ROM_DATA[(A)] >> 16) )
+#define FETCH8ROM(A) ((ROM_DATA[(((A)&0x003FFFFF) ^ 1)]))
+#define FETCH16ROM(A) ((*(unsigned short *)&ROM_DATA[((A)&0x003FFFFF)]))
+#define FETCH32ROM(A) ( (*(unsigned int *)&ROM_DATA[((A)&0x003FFFFF)] << 16) | (*(unsigned int *)&ROM_DATA[((A)&0x003FFFFF)] >> 16) )
 
 #if GNW_TARGET_MARIO !=0 || GNW_TARGET_ZELDA!=0
 
